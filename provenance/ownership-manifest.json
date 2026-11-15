@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "AppelJr/openai-compliance-stack",
+  "license_version": "2.2.2",
+  "status": "UNVERIFIED",
+  "authority_verified": false,
+  "ownership_assertions": [],
+  "third_party_materials": [],
+  "required_evidence": [
+    "lawful_licensor_identity",
+    "chain_of_title_or_written_authority",
+    "repository_scope_and_path_inventory",
+    "third_party_dependency_and_notice_inventory",
+    "explicit_distribution_authorization"
+  ],
+  "notes": [
+    "Repository or account administration does not establish intellectual-property ownership.",
+    "No ownership claim is inferred from commit authorship or repository access.",
+    "Third-party materials remain outside the license grant unless their lawful owners authorize the applicable use."
+  ]
+}

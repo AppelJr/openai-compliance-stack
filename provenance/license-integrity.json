@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "license_id": "SOVEREIGNTY-LICENSE-2.2.2",
+  "artifact_path": "LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md",
+  "digest_algorithm": "SHA3-512",
+  "digest": null,
+  "status": "NOT_COMPUTED",
+  "reason": "The exact authoritative license text is not present in the branch; a digest must be computed from the final approved bytes.",
+  "immutable_after_approval": true,
+  "publication_authorized": false
+}
