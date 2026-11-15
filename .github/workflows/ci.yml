@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "OpenAI/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-validation:
+    name: Python validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python sources
+        run: python -m compileall -q tools
+
+      - name: Run evidence-ledger self-tests
+        run: python tools/ledger_append.py
+
+      - name: Run compliance scanner
+        run: python tools/compliance_scan.py --path . --json > compliance-report.json
+
+      - name: Validate scanner report structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("compliance-report.json").read_text(encoding="utf-8"))
+          required = {
+              "timestamp",
+              "scan_root",
+              "pqc",
+              "immutable_logging",
+              "blocked_dependencies",
+              "manifest_signing",
+              "compliance_score",
+              "status",
+          }
+          missing = required.difference(report)
+          if missing:
+              raise SystemExit(f"Missing report fields: {sorted(missing)}")
+          if report["status"] not in {"PASS", "REVIEW_NEEDED"}:
+              raise SystemExit(f"Unexpected scanner status: {report['status']!r}")
+          print(f"Scanner report valid; status={report['status']}, score={report['compliance_score']}/100")
+          PY
+
+      - name: Build Python distribution when packaging metadata exists
+        if: hashFiles('pyproject.toml') != '' || hashFiles('setup.py') != '' || hashFiles('setup.cfg') != ''
+        run: |
+          python -m pip install --disable-pip-version-check build
+          python -m build
+
+      - name: Preserve compliance report
+        if: always() && hashFiles('compliance-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-report
+          path: compliance-report.json
+          if-no-files-found: error
+          retention-days: 14
