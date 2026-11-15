@@ -147,3 +147,21 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Swift Package Manager
+.build/
+.swiftpm/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+# Local secrets and runtime evidence
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
