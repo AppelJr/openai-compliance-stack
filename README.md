@@ -1,4 +1,3 @@
-[![CI](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml)
 # OpenAI Compliance Stack
 
 Sovereignty-compatible integration and compliance workspace.
@@ -28,7 +27,8 @@ These are standalone utilities. They are not yet integrated into the Swift packa
 - `docs/handbook/` — memory/SCAR governance handbook
 - `docs/integrations/nids/` — NIDS/SIEM integration notes
 - `docs/references/` — imported standards workbooks
-- `LICENSES/` — versioned license and schedules
+- `docs/licensing/` — provider compatibility and compliance references
+- `LICENSES/` — versioned license and commercial agreement templates
 - `provenance/` — ownership and integrity status records
 - `scar/license-events/` — license event evidence contract
 
@@ -47,7 +47,7 @@ The imported source files have been reorganized without rewriting their contents
 
 Known gaps are recorded in [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md). In particular, the Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementation files are not present in the imported main-branch file set. The Swift package therefore requires a build/test pass before it can be considered validated.
 
-## License
+## License and commercial authorization
 
 The exact imported license text is preserved at:
 - [LICENSE](LICENSE)
@@ -55,6 +55,13 @@ The exact imported license text is preserved at:
 
 Commercial rights remain disabled until a valid Schedule A or separate commercial agreement is completed and executed. Ownership authority and third-party redistribution scope remain unverified. See [LICENSES/README.md](LICENSES/README.md).
 
+### OpenAI provider compatibility
+
+- [OpenAI Provider Compatibility](docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md) records OpenAI ownership, model-development, intermediary-access, data-retention, Codex, GPT-sharing, and royalty boundaries.
+- [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a deal-specific negotiation template. It supplies no default rate and grants no rights until validly completed and executed.
+
+These companion documents do not amend OpenAI terms, change the immutable Sovereignty License 2.2.2 text, establish ownership authority, or create commercial authorization.
+
 ## Change discipline
 
-Organize and review on the `OpenAI/GPT` branch. Do not treat organization, test presence, or a passing local test suite as production authorization. Merge and production release remain separate owner-controlled decisions.
+Organize and review on the `OpenAI/GPT` lane using a dedicated review branch. Do not treat organization, test presence, or a passing local test suite as production authorization. Merge and production release remain separate owner-controlled decisions.
