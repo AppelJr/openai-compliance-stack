@@ -1,3 +1,4 @@
+[![CI](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/AppelJr/openai-compliance-stack/actions/workflows/ci.yml)
 # OpenAI Compliance Stack
 
 Sovereignty-compatible integration and compliance workspace.
