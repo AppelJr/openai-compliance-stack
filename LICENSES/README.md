@@ -18,3 +18,11 @@ The license itself states that:
 - an incomplete or unsigned Schedule A grants no commercial rights.
 
 The SHA3-512 digest must be computed from the final approved bytes. A Git object SHA is not a substitute. Legal review and proof of licensor authority remain outstanding.
+
+## Companion compliance and contract material
+
+- [OpenAI Provider Compatibility](../docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md) records the applicable OpenAI provider terms and the boundary between OpenAI-owned services/materials and Sovereignty Covered Materials.
+- [Commercial Royalty Agreement Template](COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a deal-specific negotiation template that preserves the blank-by-default royalty policy. It does not create a rate or grant commercial rights.
+- [Commercial Royalty Schedule — Schedule A](COMMERCIAL-ROYALTY-SCHEDULE.md) remains the controlling repository status record for the current unexecuted schedule.
+
+These companion documents do not modify the immutable License 2.2.2 text, establish ownership authority, constitute OpenAI approval, or create an executed commercial grant.
