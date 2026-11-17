@@ -16,4 +16,6 @@ Until then:
 - An incomplete or unsigned Schedule A grants no commercial rights.
 - Repository access, account administration, contribution, or possession does not establish IP ownership or licensing authority.
 
+For deal-specific negotiation, use [Commercial Royalty Agreement Template](COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md). The template does not change this schedule's status or create a rate.
+
 Do not infer or populate commercial rates.
