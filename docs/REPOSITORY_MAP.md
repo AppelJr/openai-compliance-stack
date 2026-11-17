@@ -8,6 +8,7 @@
 │   ├── README.md
 │   ├── VERSION-HISTORY.md
 │   ├── COMMERCIAL-ROYALTY-SCHEDULE.md
+│   ├── COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md
 │   └── THIRD-PARTY-NOTICES.md
 ├── Sources/
 │   └── EveryCloudForEveryone/
@@ -35,6 +36,8 @@
 │   ├── integrations/
 │   │   └── nids/
 │   │       └── compliance-readme.md
+│   ├── licensing/
+│   │   └── OPENAI-PROVIDER-COMPATIBILITY.md
 │   ├── references/
 │   │   ├── anssi-rec-secu-ssh.xlsx
 │   │   └── nist-ssdf-1.1.xlsx
@@ -56,3 +59,5 @@
 - Imported audit, handbook, NIDS, and spreadsheet materials are preserved in documentation/reference lanes.
 - The original license text is moved byte-for-byte; the root `LICENSE` and versioned copy share the same Git blob.
 - Provenance records explicitly retain unverified/unfinished states rather than manufacturing ownership or cryptographic evidence.
+- Provider-specific compatibility analysis is kept separate from the immutable Sovereignty License.
+- Deal-specific commercial terms belong in a completed, signed agreement and Schedule A; repository templates do not create commercial rights.
