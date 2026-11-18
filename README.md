@@ -78,6 +78,10 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 - Commercial exploitation requires verified authority over specifically identified Covered Materials and a completed, valid, executed commercial authorization.
 - OpenAI charges, provider fees, and third-party license fees are not automatically Sovereignty revenue or royalty-bearing property.
 
+## Python release workflow
+
+The Python utility modules are packaged as `openai-compliance-stack-tools` using the repository's `pyproject.toml`. The release workflow pins every GitHub Action to a full commit SHA and uses Node.js 24-compatible action releases. The PyPI publishing job is fail-closed behind the repository variable `PYPI_PUBLISH_ENABLED=true`; until that variable is explicitly enabled and the PyPI Trusted Publisher is configured, the workflow builds and retains the distributions without publishing them. The build validates the Python utilities and preserves a compliance scan report. The scanner is heuristic and does not certify compliance.
+
 ## Architecture and repository lanes
 
 ### Swift package — cloud sealing and enforcement
