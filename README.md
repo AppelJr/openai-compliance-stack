@@ -2,125 +2,145 @@
 
 # OpenAI Compliance Stack
 
-Sovereignty-compatible integration and compliance workspace.
+Sovereignty-compatible OpenAI integration, provider-compliance documentation, licensing controls, and cryptographic provenance workspace.
 
 **Repository:** `AppelJr/openai-compliance-stack`  
-**Status reviewed:** 2026-11-16  
-**Repository release status:** `NOT_APPROVED`  
-**Production status:** `NOT_APPROVED`  
-**Current review PR:** [#3 — OpenAI provider compliance and royalty agreement review](https://github.com/AppelJr/openai-compliance-stack/pull/3)  
-**PR state:** `OPEN` · **Mergeability:** `CLEAN` · **Base:** `OpenAI/GPT`  
-**Review branch:** `codex/openai-royalty-compliance-review`
+**Default branch:** `main`  
+**Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
+**Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
+**Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
+**Production authorization:** **NOT APPROVED**
 
-> **Current disposition:** The OpenAI provider compatibility and deal-specific royalty agreement documentation is prepared in PR #3 for owner review. It is not merged, legally executed, or a production approval. The repository remains a work in progress.
+> **Current disposition:** The v1.0.0 GitHub release is published. The release snapshot is covered by a Git commit whose PGP signature GitHub reports as `verified: true` (`reason: valid`). The signed commit's tree contains the exact Sovereignty License 2.2.2 artifact. The artifact's SHA3-512 digest has been computed and recorded below. Cryptographic integrity and commit-signature verification do not, by themselves, establish legal ownership, chain of title, licensor authority, commercial authorization, or production readiness.
 
-## Current status at a glance
+## Release and repository state
 
-| Area | Current state | Evidence / boundary |
+| Item | Verified state | Evidence |
 |---|---|---|
-| OpenAI provider compatibility review | **DOCUMENTED — PR REVIEW** | `docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md` |
-| Commercial royalty agreement | **TEMPLATE — NOT EXECUTED** | `LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md` |
-| Sovereignty License 2.2.2 | **PRESERVED — RELEASE NOT APPROVED** | Exact license text retained; companion docs do not amend it |
-| Licensor ownership authority | **UNVERIFIED** | `provenance/ownership-manifest.json`: `authority_verified: false` |
-| License SHA3-512 integrity digest | **NOT COMPUTED** | `provenance/license-integrity.json`: `status: NOT_COMPUTED` |
-| Commercial Schedule A | **NOT EXECUTED** | No rate or commercial grant is active |
-| Swift build / XCTest | **NOT RUN** | No build or test result is asserted by this documentation PR |
-| Python tests / security validation | **NOT RUN** | No test or security certification is asserted |
-| OpenAI approval / legal opinion | **NOT ASSERTED** | No provider approval or legal opinion is represented |
-| Production release | **NOT APPROVED** | Requires separate owner authorization and validation evidence |
+| GitHub release | **PUBLISHED**; not a prerelease | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
+| Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
+| Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
+| Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
+| Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
+| Release assets | **None attached** | GitHub provides source archives for the tag |
+| Production approval | **NOT APPROVED** | No production authorization is asserted here |
 
-## PR #3 — current change under review
+The release commit is a signed repository snapshot. The signature authenticates the commit object and its referenced tree, including the license blob; it is not represented as a detached signature over the license file alone. The GitHub verification result is the evidence cited here. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
 
-The review branch is based on `OpenAI/GPT` and is currently seven commits ahead and zero commits behind that base. The pull request contains six changed files: 475 additions and three deletions.
+## Sovereignty License 2.2.2 — integrity and authority
 
-### Included changes
+**Canonical artifact:** [`LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md`](LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md)  
+**Root copy:** [`LICENSE`](LICENSE)  
+**Git blob SHA-1 (Git object identifier, not the document digest):** `1a25c6eb951658adb5ce1d931001d7ed101762ca`  
+**SHA3-512 (computed from the exact 30,584-byte Git blob):**
 
-- `docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md` — provider agreement selection, Input/Output ownership boundaries, model-development restrictions, the announced 2026-11-20 Usage Policy change, model-access intermediary approval, API retention, Codex third-party licensing, GPT sharing, Licensed Materials, feedback, indemnity, and royalty boundaries.
-- `LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md` — deal-specific negotiation template with no default rate and no implied commercial grant.
-- Updated `README.md`, `LICENSES/README.md`, `LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md`, and `docs/REPOSITORY_MAP.md` to link and classify the new material.
+```text
+233285d9d4563dcd298b985624926e34207b2b296e24ae715fc4c10bb81b947ac49287a4bf9f206f6054d5f7e92b1a57a1062bb8398aa2fbfd905dd96301adcb
+```
 
-**PR review URL:** https://github.com/AppelJr/openai-compliance-stack/pull/3
+**Signature evidence:** The release tag points to commit `07d79e151fede6760c9a87f7f6d1e671889dec96`. GitHub's commit verification reports the PGP signature as valid. That signed commit tree contains the license artifact identified by the blob SHA above.
 
-The pull request is open and GitHub currently reports it as mergeable with a clean merge state. No workflow runs or commit status checks were returned for the current PR head at the time of this status update. A clean mergeability result is not a CI pass.
+### Legal and commercial boundaries
 
-## Repository lanes
+| Control | Current state |
+|---|---|
+| Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
+| License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
+| Ownership / chain of title | **UNVERIFIED**; see `provenance/ownership-manifest.json` |
+| Third-party materials inventory | **INCOMPLETE** |
+| Commercial Schedule A | **NOT EXECUTED** |
+| Commercial authorization | **DISABLED** |
+| OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
+| Independent legal opinion | **NOT ASSERTED** |
+| Production approval | **NOT APPROVED** |
+
+A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
+
+**Immutable-version note:** The published 2.2.2 license text still contains release-candidate / pre-publication wording in its body. That wording is stale relative to the published GitHub release and computed digest. The versioned license has not been silently rewritten. Correcting the instrument's own status language requires a separately versioned revision or explicit erratum, preserving 2.2.2 byte-for-byte.
+
+## OpenAI provider compliance scope
+
+[`docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md`](docs/licensing/OPENAI-PROVIDER-COMPATIBILITY.md) documents the boundary between:
+
+1. OpenAI and its customer under the applicable consumer, business/API, service, and usage terms.
+2. The Sovereignty Licensor and Licensee under Sovereignty License 2.2.2 and any separately executed commercial agreement.
+3. Third-party rights holders and users/distributors under their original licenses and notices.
+
+The document covers Input/Output allocation, provider-specific model-use restrictions, API data handling and retention, Codex-generated code and third-party licensing, GPT sharing, OpenAI Licensed Materials, feedback, indemnity boundaries, and model-access intermediary review.
+
+This is a provider-compatibility reference, not an OpenAI-issued approval, legal opinion, or runtime compliance attestation. OpenAI's terms are not amended by the Sovereignty License. OpenAI models, services, APIs, trademarks, and other provider-owned materials are not claimed as Sovereignty-owned property. OpenAI Output is not automatically a Sovereignty Contribution or royalty-bearing Covered Material.
+
+## Commercial licensing
+
+- [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a negotiation template, not an executed agreement.
+- [Commercial Royalty Schedule — Schedule A](LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md) remains **NOT EXECUTED**.
+- No royalty percentage, minimum, fee, or commercial grant is inferred.
+- Commercial exploitation requires verified authority over specifically identified Covered Materials and a completed, valid, executed commercial authorization.
+- OpenAI charges, provider fees, and third-party license fees are not automatically Sovereignty revenue or royalty-bearing property.
+
+## Architecture and repository lanes
 
 ### Swift package — cloud sealing and enforcement
 
 - Sources: `Sources/EveryCloudForEveryone/`
 - Tests: `Tests/EveryCloudForEveryoneTests/`
 - Manifest: `Package.swift`
-- The imported package manifest targets macOS 13 and uses swift-crypto and CryptoSwift.
+- Declared platform: macOS 13
+- Dependencies: swift-crypto and CryptoSwift
 
-The Swift package is not represented as a validated OpenAI adapter. Its source and tests require a build/test pass, and the gaps below remain open.
+The Swift package is not represented as a validated OpenAI provider adapter. Build and test results must be tied to an actual workflow run and target platform.
 
 ### Python utilities — compliance scan and evidence ledger
 
 - `tools/compliance_scan.py`
 - `tools/ledger_append.py`
 
-These are standalone utilities. They are not yet integrated into the Swift package or a complete OpenAI provider adapter. The compliance scanner is heuristic and must not be treated as a compliance attestation.
+These are standalone utilities, not a distributable Python package. The repository has no `pyproject.toml`, `setup.py`, or `setup.cfg`. The invalid PyPI release workflow that attempted `python -m build` without packaging metadata has been removed. Its historical release run remains failed; the current main CI workflow passed.
+
+The compliance scanner is heuristic. Its score is not a compliance attestation, security certification, or proof of cryptographic correctness.
 
 ### Governance, audit, and reference material
 
-- `docs/audits/` — imported audit artifact
-- `docs/handbook/` — memory/SCAR governance handbook
-- `docs/integrations/nids/` — NIDS/SIEM integration notes
-- `docs/references/` — imported standards workbooks
-- `docs/licensing/` — provider compatibility and compliance references
-- `LICENSES/` — versioned license and commercial agreement templates
-- `provenance/` — ownership and integrity status records
+- `docs/audits/` — imported audit artifact; not independently verified
+- `docs/handbook/` — governance and SCAR handbook
+- `docs/integrations/` — integration notes
+- `docs/references/` — reference material
+- `docs/licensing/` — provider compatibility and licensing references
+- `LICENSES/` — versioned license and commercial agreement material
+- `provenance/` — ownership and integrity records
 - `scar/license-events/` — license event evidence contract
 
 ## Security and authority boundaries
 
 - Human owner authorization is separate from provider execution.
 - Provider output is not authorization.
-- Repository or account administration does not prove intellectual-property ownership.
+- A cryptographic signature authenticates a signed object under its verification model; it does not independently establish IP ownership or legal authority.
+- Repository ownership, administrator permissions, commit access, and account control do not independently prove intellectual-property ownership.
 - Third-party materials remain subject to their original licenses and notices.
 - Missing, invalid, stale, or unverifiable authorization evidence must fail closed.
-- OpenAI's agreement with its customer is separate from the Sovereignty Licensor-Licensee agreement. The Sovereignty License does not amend OpenAI's terms or bind OpenAI as a non-party.
+- The Sovereignty License does not amend OpenAI's terms or bind OpenAI as a non-party.
 - OpenAI Output is not automatically Sovereignty-owned or royalty-bearing material.
-- Ordinary application integration must be distinguished from a service that gives third parties direct access to OpenAI models.
-- No OpenAI provider approval, zero-retention configuration, or universal local-only processing claim is made here.
+- Distinguish ordinary application integration from a service that gives third parties direct access to OpenAI models.
+- Do not claim zero retention, local-only provider processing, OpenAI approval, or universal compliance without service-specific evidence.
 
 ## Known implementation and validation gaps
 
-The source-structure review is recorded in [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md). The following remain material:
+The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md). Material gaps include:
 
-1. The Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementation files were not present in the reviewed source tree.
+1. The Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementations were not present in the reviewed source tree.
 2. `Argon2Wrapper.swift` calls CryptoSwift Scrypt; it is not an Argon2id implementation.
 3. `Blake3Hasher.swift` computes SHA-256; it is not BLAKE3.
 4. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
-5. The imported material does not establish an ML-DSA, ML-KEM, or other post-quantum cryptographic implementation.
-6. `tools/compliance_scan.py` is a heuristic text scanner; its score is not proof of cryptographic correctness, complete dependency provenance, policy compliance, or certification.
+5. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
 7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 
-No Swift build, XCTest run, Python test run, dependency audit, or production integration test is claimed by this status update.
+The latest main CI workflow passed. That does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
 
-## License and commercial authorization
+## Change and release discipline
 
-The Sovereignty License 2.2.2 text is preserved at:
-
-- [Root license](LICENSE)
-- [Versioned license](LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md)
-- [License package status](LICENSES/README.md)
-- [Commercial Royalty Schedule — Schedule A](LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md)
-- [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md)
-
-Current legal/provenance controls:
-
-- Ownership authority remains **UNVERIFIED**. The ownership manifest has `authority_verified: false` and no ownership assertions.
-- The third-party materials inventory remains incomplete.
-- The license SHA3-512 digest remains **NOT_COMPUTED**. A Git blob SHA is not substituted for the required digest.
-- Schedule A remains **NOT EXECUTED**.
-- Commercial authorization remains **DISABLED**. No royalty rate, minimum, fee, or commercial right is inferred.
-- The royalty template is for deal-specific negotiation only; it does not establish authority or grant commercial rights.
-
-## Change, merge, and release discipline
-
-- Review and integrate this work on the `OpenAI/GPT` lane through the dedicated PR branch.
-- PR merge is an owner decision and is not the same as legal execution or production approval.
-- Do not treat repository organization, documentation completion, test presence, or mergeability as a successful build, security validation, legal opinion, or release authorization.
-- Re-run the applicable checks after implementation changes and record actual evidence.
-- Keep `NOT RUN`, `UNVERIFIED`, `NOT COMPUTED`, and `NOT EXECUTED` states explicit until supported evidence changes them.
+- Preserve published license versions as immutable artifacts.
+- Put corrections to license terms or status language in a new version or explicit erratum; do not silently rewrite 2.2.2.
+- Keep ownership, cryptographic integrity, signature validity, legal approval, commercial authorization, CI status, and production readiness as separate evidence states.
+- Re-run applicable checks after implementation changes and record the actual run and commit.
+- Keep `UNVERIFIED`, `NOT EXECUTED`, `NOT RUN`, `BLOCKED`, and `NOT APPROVED` explicit until evidence changes them.
