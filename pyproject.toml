@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openai-compliance-stack-tools"
+version = "1.0.0"
+description = "Python compliance scanning and evidence-ledger utilities for the OpenAI Compliance Stack."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-Sovereignty-2.2.2"
+license-files = ["LICENSE"]
+authors = [
+  { name = "AppelJr" }
+]
+keywords = ["openai", "compliance", "evidence-ledger", "provenance", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13"
+]
+
+[project.scripts]
+openai-compliance-scan = "compliance_scan:main"
+
+[tool.setuptools]
+package-dir = { "" = "tools" }
+py-modules = ["compliance_scan", "ledger_append"]
