@@ -80,7 +80,7 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 
 ## Python release workflow
 
-The Python utility modules are packaged as `openai-compliance-stack-tools` using the repository's `pyproject.toml`. The release workflow pins every GitHub Action to a full commit SHA and uses Node.js 24-compatible action releases. The PyPI publishing job is fail-closed behind the repository variable `PYPI_PUBLISH_ENABLED=true`; until that variable is explicitly enabled and the PyPI Trusted Publisher is configured, the workflow builds and retains the distributions without publishing them. The build validates the Python utilities and preserves a compliance scan report. The scanner is heuristic and does not certify compliance.
+The Python utility modules are packaged as `openai-compliance-stack-tools` using the repository's `pyproject.toml`. The release workflow pins every GitHub Action to a full commit SHA and uses Node.js 24-compatible action releases. Its package version tag mapping follows this repository's release convention: `OpenAI-ChatGPT-Compliance-v<version>`. The PyPI publishing job is fail-closed behind the repository variable `PYPI_PUBLISH_ENABLED=true`; until that variable is explicitly enabled and the PyPI Trusted Publisher is configured, the workflow builds and retains the distributions without publishing them. The build validates the Python utilities and preserves a compliance scan report. The scanner is heuristic and does not certify compliance.
 
 ## Architecture and repository lanes
 
