@@ -41,7 +41,7 @@ jobs:
           from pathlib import Path
 
           metadata = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-          expected = f"v{metadata['project']['version']}"
+          expected = f"OpenAI-ChatGPT-Compliance-v{metadata['project']['version']}"
           actual = os.environ["RELEASE_TAG"]
           if actual != expected:
               raise SystemExit(f"Release tag {actual!r} does not match package version tag {expected!r}")
