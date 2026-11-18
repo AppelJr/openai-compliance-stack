@@ -2,10 +2,28 @@
   "schema_version": "1.0.0",
   "license_id": "SOVEREIGNTY-LICENSE-2.2.2",
   "artifact_path": "LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md",
+  "git_blob_sha1": "1a25c6eb951658adb5ce1d931001d7ed101762ca",
+  "artifact_size_bytes": 30584,
   "digest_algorithm": "SHA3-512",
-  "digest": null,
-  "status": "NOT_COMPUTED",
-  "reason": "The exact authoritative license text is not present in the branch; a digest must be computed from the final approved bytes.",
+  "digest": "233285d9d4563dcd298b985624926e34207b2b296e24ae715fc4c10bb81b947ac49287a4bf9f206f6054d5f7e92b1a57a1062bb8398aa2fbfd905dd96301adcb",
+  "status": "COMPUTED",
+  "signature": {
+    "type": "git_commit_signature",
+    "algorithm": "OpenPGP",
+    "commit": "07d79e151fede6760c9a87f7f6d1e671889dec96",
+    "verification_provider": "GitHub",
+    "verified": true,
+    "reason": "valid",
+    "scope": "Signed commit object and referenced repository tree containing the exact license blob; not a detached signature over the license file."
+  },
+  "ownership_authority": "UNVERIFIED",
+  "commercial_authorization": "DISABLED",
+  "publication_authorized": false,
   "immutable_after_approval": true,
-  "publication_authorized": false
+  "notes": [
+    "SHA3-512 was computed from the exact 30,584-byte Git blob returned in base64 form by GitHub.",
+    "The release tag points to the signed commit identified above.",
+    "Signature validity and digest integrity do not independently establish intellectual-property ownership, chain of title, licensor authority, legal effectiveness, or commercial authorization.",
+    "The published license text contains stale release-candidate wording; preserve version 2.2.2 unchanged and correct that wording only through a separately versioned revision or explicit erratum."
+  ]
 }
