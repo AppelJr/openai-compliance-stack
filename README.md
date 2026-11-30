@@ -72,6 +72,8 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 
 ## Commercial licensing
 
+- [SOVEREIGNTY LICENSE 2.2.3 — Revenue Trigger Amendment](LICENSES/SOVEREIGNTY-LICENSE-2.2.3-AMENDMENT.md) is a counsel-review draft. It preserves 2.2.2 unchanged; it is not effective, and no commercial rights or royalty rate are created by the draft.
+
 - [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a negotiation template, not an executed agreement.
 - [Commercial Royalty Schedule — Schedule A](LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md) remains **NOT EXECUTED**.
 - No royalty percentage, minimum, fee, or commercial grant is inferred.
