@@ -55,7 +55,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 | Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
 | Independent legal opinion | **NOT ASSERTED** |
-| Production approval | **NOT APPROVED** |
+
 
 A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
 
