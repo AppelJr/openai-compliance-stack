@@ -70,8 +70,18 @@ The document covers Input/Output allocation, provider-specific model-use restric
 
 This is a provider-compatibility reference, not an OpenAI-issued approval, legal opinion, or runtime compliance attestation. OpenAI's terms are not amended by the Sovereignty License. OpenAI models, services, APIs, trademarks, and other provider-owned materials are not claimed as Sovereignty-owned property. OpenAI Output is not automatically a Sovereignty Contribution or royalty-bearing Covered Material.
 
+## Verification
+
+- **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
+- **Owner-side license evidence:** On November 16, an Ed25519 key signed the exact `scar-event.json` event bytes using `ssh-keygen -Y sign`. The event payload contains a SHA3-512 digest for the license package; the reported `Good signature for Derek` result verifies those event bytes.
+- **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
+- **Authority boundary:** Owner-side local SCAR is authoritative for license verification. Repository CI remains separate and is used for code and merge integrity.
+- **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
+- **Commercial rights:** Require a completed, valid, executed Schedule A and verified authority over the identified Covered Materials. Repository access grants no commercial rights.
+
 ## Commercial licensing
 
+- [SOVEREIGNTY LICENSE 2.2.3 — Revenue Trigger Amendment](LICENSES/SOVEREIGNTY-LICENSE-2.2.3-AMENDMENT.md) is a counsel-review draft. It preserves 2.2.2 unchanged; it is not effective, and no commercial rights or royalty rate are created by the draft.
 - [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a negotiation template, not an executed agreement.
 - [Commercial Royalty Schedule — Schedule A](LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md) remains **NOT EXECUTED**.
 - No royalty percentage, minimum, fee, or commercial grant is inferred.
@@ -99,7 +109,7 @@ The Swift package is not represented as a validated OpenAI provider adapter. Bui
 - `tools/compliance_scan.py`
 - `tools/ledger_append.py`
 
-These are standalone utilities, not a distributable Python package. The repository has no `pyproject.toml`, `setup.py`, or `setup.cfg`. The invalid PyPI release workflow that attempted `python -m build` without packaging metadata has been removed. Its historical release run remains failed; the current main CI workflow passed.
+These modules are exposed as Python modules through the repository's `pyproject.toml` (`package-dir = { "" = "tools" }` and `py-modules = ["compliance_scan", "ledger_append"]`). They are not organized as a conventional importable package directory. The release workflow builds distributions from this packaging metadata; publishing remains fail-closed behind the explicit PyPI enablement and Trusted Publisher configuration described above.
 
 The compliance scanner is heuristic. Its score is not a compliance attestation, security certification, or proof of cryptographic correctness.
 
