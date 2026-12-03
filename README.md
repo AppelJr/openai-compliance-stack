@@ -70,6 +70,13 @@ The document covers Input/Output allocation, provider-specific model-use restric
 
 This is a provider-compatibility reference, not an OpenAI-issued approval, legal opinion, or runtime compliance attestation. OpenAI's terms are not amended by the Sovereignty License. OpenAI models, services, APIs, trademarks, and other provider-owned materials are not claimed as Sovereignty-owned property. OpenAI Output is not automatically a Sovereignty Contribution or royalty-bearing Covered Material.
 
+## Verification
+
+- License 2.2.2 is sealed — owner-side Ed25519-signed SCAR event dated November 16 attests the license-package SHA3-512 digest; Git blob `1a25c6eb`.
+- Amendment 2.2.3 is a separate draft file, **NOT EFFECTIVE**, pending counsel review and Key two execution.
+- License verification is authoritative through owner-side local SCAR; repository CI remains separate for code and merge integrity.
+- Commercial rights require an executed Schedule A; repository access grants nothing.
+
 ## Commercial licensing
 
 - [SOVEREIGNTY LICENSE 2.2.3 — Revenue Trigger Amendment](LICENSES/SOVEREIGNTY-LICENSE-2.2.3-AMENDMENT.md) is a counsel-review draft. It preserves 2.2.2 unchanged; it is not effective, and no commercial rights or royalty rate are created by the draft.
