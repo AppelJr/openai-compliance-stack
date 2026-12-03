@@ -9,9 +9,10 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
 **Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
-**Production authorization:** **NOT APPROVED**
+**Owner internal operation:** **OWNER-AUTHORIZED** (owner-declared; limited to the owner's own operation)  
+**Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
-> **Current disposition:** The v1.0.0 GitHub release is published. The release snapshot is covered by a Git commit whose PGP signature GitHub reports as `verified: true` (`reason: valid`). The signed commit's tree contains the exact Sovereignty License 2.2.2 artifact. The artifact's SHA3-512 digest has been computed and recorded below. Cryptographic integrity and commit-signature verification do not, by themselves, establish legal ownership, chain of title, licensor authority, commercial authorization, or production readiness.
+> **Current disposition:** The v1.0.0 GitHub release is published. Sovereignty License 2.2.2 is sealed and owner-side SCAR-attested within the evidence scope described below; the signed SCAR event authenticates the event and its package digest, not a standalone production grant. The owner declares internal operation on the owner's own systems authorized. That owner-side operational status is separate from commercial deployment or sublicensing of Covered Materials, which remains blocked pending the required counsel sign-off and a valid, fully executed Schedule A. Amendment 2.2.3 remains a counsel-review draft and is not effective.
 
 ## Release and repository state
 
@@ -23,7 +24,8 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 | Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
 | Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
 | Release assets | **None attached** | GitHub provides source archives for the tag |
-| Production approval | **NOT APPROVED** | No production authorization is asserted here |
+| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Owner's operational authorization; not a commercial grant |
+| Commercial deployment of Covered Materials | **NOT AUTHORIZED** | Requires counsel sign-off and a valid, fully executed Schedule A |
 
 The release commit is a signed repository snapshot. The signature authenticates the commit object and its referenced tree, including the license blob; it is not represented as a detached signature over the license file alone. The GitHub verification result is the evidence cited here. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
 
@@ -49,7 +51,8 @@ The release commit is a signed repository snapshot. The signature authenticates 
 | Ownership / chain of title | **UNVERIFIED**; see `provenance/ownership-manifest.json` |
 | Third-party materials inventory | **INCOMPLETE** |
 | Commercial Schedule A | **NOT EXECUTED** |
-| Commercial authorization | **DISABLED** |
+| Commercial authorization for Covered Materials | **DISABLED / NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
+| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
 | Independent legal opinion | **NOT ASSERTED** |
 | Production approval | **NOT APPROVED** |
@@ -73,11 +76,12 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 ## Verification
 
 - **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
-- **Owner-side license evidence:** On November 16, an Ed25519 key signed the exact `scar-event.json` event bytes using `ssh-keygen -Y sign`. The event payload contains a SHA3-512 digest for the license package; the reported `Good signature for Derek` result verifies those event bytes.
+- **Owner-side license evidence:** On November 16, an Ed25519 key signed the exact `scar-event.json` event bytes using `ssh-keygen -Y sign`. The event payload contains a SHA3-512 digest for the 2.2.2 license package; the reported `Good signature for Derek` result verifies those event bytes. This records the package's owner-side SCAR seal and provenance attestation within that evidence scope.
 - **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
 - **Authority boundary:** Owner-side local SCAR is authoritative for license verification. Repository CI remains separate and is used for code and merge integrity.
 - **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
-- **Commercial rights:** Require a completed, valid, executed Schedule A and verified authority over the identified Covered Materials. Repository access grants no commercial rights.
+- **Internal owner operation:** The owner declares internal operation on the owner's own systems authorized. This is an owner operational authorization, not a conclusion derived from the SCAR signature and not a commercial license grant.
+- **Commercial rights:** Commercial use, distribution, sublicensing, or deployment of Covered Materials for third parties requires verified authority over the identified materials, counsel sign-off, and a completed, valid, executed Schedule A. Repository access, publication, passage of time, payment alone, or an incomplete Schedule A grants no such rights.
 
 ## Commercial licensing
 
@@ -85,7 +89,7 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 - [Commercial Royalty Agreement Template](LICENSES/COMMERCIAL-ROYALTY-AGREEMENT-TEMPLATE.md) is a negotiation template, not an executed agreement.
 - [Commercial Royalty Schedule — Schedule A](LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md) remains **NOT EXECUTED**.
 - No royalty percentage, minimum, fee, or commercial grant is inferred.
-- Commercial exploitation requires verified authority over specifically identified Covered Materials and a completed, valid, executed commercial authorization.
+- Commercial exploitation or third-party deployment of Covered Materials requires verified authority over specifically identified materials, counsel sign-off, and a completed, valid, executed Schedule A. Publication of the repository or license package does not satisfy those conditions.
 - OpenAI charges, provider fees, and third-party license fees are not automatically Sovereignty revenue or royalty-bearing property.
 
 ## Python release workflow
@@ -126,7 +130,7 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 
 ## Security and authority boundaries
 
-- Human owner authorization is separate from provider execution.
+- Human owner authorization is separate from provider execution. The owner's internal operational authorization for the owner's own systems does not create commercial rights in Covered Materials or authorize third-party deployment.
 - Provider output is not authorization.
 - A cryptographic signature authenticates a signed object under its verification model; it does not independently establish IP ownership or legal authority.
 - Repository ownership, administrator permissions, commit access, and account control do not independently prove intellectual-property ownership.
