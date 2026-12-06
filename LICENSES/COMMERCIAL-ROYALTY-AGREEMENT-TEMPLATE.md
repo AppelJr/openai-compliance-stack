@@ -1,12 +1,12 @@
 # Sovereignty Commercial Royalty Agreement — Negotiation Template
 
 **Template ID:** OCS-SOV-COMM-1.0.0  
-**Status:** DRAFT — NOT AN OFFER, NOT EXECUTED, NO COMMERCIAL RIGHTS GRANTED  
+**Status:** DEAL-SPECIFIC NEGOTIATION TEMPLATE — NOT ITSELF AN EXECUTED LICENSEE AGREEMENT  
 **Governing instrument:** SOVEREIGNTY LICENSE 2.2.2  
 **Related schedule:** Schedule A — Commercial Royalty Schedule  
 **Use:** Deal-specific agreement between a verified Licensor and a named commercial Licensee
 
-> **No implied rate or authority.** This template intentionally contains no royalty percentage, fixed fee, usage rate, minimum, or payment amount. Do not fill these fields by inference. An unsigned or incomplete agreement or Schedule A does not authorize Commercial Exploitation.
+> **Scope clarification.** This is a blank, deal-specific form for a future named Licensee; its negotiation-template status does not negate or reopen the Owner's separately recorded voice acceptance of the SOVEREIGNTY LICENSE 2.2.3 amendment. The Owner's identity and prior SCAR verification are recorded in that amendment, and no repeated Owner identity proof is required here. The blank fields below exist only to define the separate Licensee, Covered Materials, commercial scope, and mutually agreed pricing for a particular transaction. No universal rate is implied.
 
 ## 1. Parties and authority
 
