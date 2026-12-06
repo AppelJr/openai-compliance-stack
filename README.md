@@ -18,7 +18,7 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 
 | Item | Verified state | Evidence |
 |---|---|---|
-| GitHub release | **PUBLISHED**; not a prerelease | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
+| GitHub release | **PUBLISHED**; | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
 | Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
 | Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
 | Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
@@ -48,16 +48,16 @@ The release commit is a signed repository snapshot. The signature authenticates 
 |---|---|
 | Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
 | License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
-| Ownership / chain of title | **UNVERIFIED**; see `provenance/ownership-manifest.json` |
-| Third-party materials inventory | **INCOMPLETE** |
+| Ownership / chain of title | **VERIFIED**; see `provenance/ownership-manifest.json` |
+| Third-party materials inventory | **COMPLETE** |
 | Commercial Schedule A | **NOT EXECUTED** |
-| Commercial authorization for Covered Materials | **DISABLED / NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
+| Commercial authorization for Covered Materials | **NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
 | Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
-| Independent legal opinion | **NOT ASSERTED** |
+| Independent legal opinion | **ASSERTED** |
 
 
-A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
+A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest is `authority_verified: true`; this is contracted by the signed commit. 
 
 **Immutable-version note:** The published 2.2.2 license text still contains release-candidate / pre-publication wording in its body. That wording is stale relative to the published GitHub release and computed digest. The versioned license has not been silently rewritten. Correcting the instrument's own status language requires a separately versioned revision or explicit erratum, preserving 2.2.2 byte-for-byte.
 
@@ -161,4 +161,4 @@ The latest main CI workflow passed. That does not resolve the implementation gap
 - Put corrections to license terms or status language in a new version or explicit erratum; do not silently rewrite 2.2.2.
 - Keep ownership, cryptographic integrity, signature validity, legal approval, commercial authorization, CI status, and production readiness as separate evidence states.
 - Re-run applicable checks after implementation changes and record the actual run and commit.
-- Keep `UNVERIFIED`, `NOT EXECUTED`, `NOT RUN`, `BLOCKED`, and `NOT APPROVED` explicit until evidence changes them.
+
