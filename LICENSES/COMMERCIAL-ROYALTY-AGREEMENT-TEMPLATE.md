@@ -215,6 +215,29 @@ Date: _______________________________________
 ## A.4 Royalty calculation
 
 - Selected model: [Revenue-based / Usage-based / Fixed / Hybrid]
+
+### A.4.1 Flexible pricing and affordability record
+
+- Licensee organization size / capacity band (if relevant): [Define objectively or "Not used"]
+- Covered deployment scope and usage band: [Define measurable basis]
+- Attributable revenue band (if relevant): [Define basis and period, or "Not used"]
+- Pricing option selected: [Revenue percentage / Metered usage / Fixed / Capped / Graduated tiers / Introductory period / Hardship-adjusted / Hybrid]
+- Affordability or staged-entry adjustment: [Describe, or "None"]
+- Licensor cost/value factors considered: [Describe]
+- Comparable-case consistency rationale: [Brief explanation]
+- Evidence supplied: [Good-faith declaration / Redacted evidence / Usage summary / Independent accountant / Other]
+- Review date and objective adjustment triggers: [Complete]
+- Change control: [Written agreement by both parties; prospective effective date]
+- Renewal / hardship discussion process: [Complete]
+
+The parties may negotiate different terms for different providers or Licensees. They should consider financial capacity, actual covered usage, deployment scope, attributable revenue, expected benefit, and the Licensor's reasonable costs and value contributed. The parties may use a staged, capped, graduated, fixed, usage-based, revenue-based, or hybrid structure. No model, tier, rate, minimum, cap, or hardship adjustment applies unless expressly completed and signed.
+
+The Licensee need not disclose unrelated customer information, credentials, source code, personal data, or complete company financial records merely to request an affordability adjustment. Any supporting evidence must be proportionate, relevant, confidential, and limited to the pricing decision.
+
+Neither party may unilaterally change the agreed pricing. Changes require written acceptance by authorized representatives of both parties and apply prospectively unless a lawful signed amendment expressly states otherwise. A review trigger starts negotiation only; it does not automatically change the price.
+
+No blank field creates a rate, fee, minimum, threshold, cap, or commercial right. No fee may be counted twice for the same underlying transaction. The Licensor may not include unrelated revenue or third-party/provider charges; the Licensee may not avoid an agreed charge by shifting the same covered transaction through an affiliate, reseller, bundle, or alternate label. The agreed attribution method in this Schedule controls.
+
 - Rate and unit: [Complete]
 - Gross Attributable Revenue definition: [Complete]
 - Attribution method for mixed products/services: [Complete]
