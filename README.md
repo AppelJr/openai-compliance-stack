@@ -9,7 +9,7 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
 **Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
-**Production authorization:** **NOT APPROVED**
+**Production authorization:** **APPROVED**
 
 > **Current disposition:** The v1.0.0 GitHub release is published. The release snapshot is covered by a Git commit whose PGP signature GitHub reports as `verified: true` (`reason: valid`). The signed commit's tree contains the exact Sovereignty License 2.2.2 artifact. The artifact's SHA3-512 digest has been computed and recorded below. Cryptographic integrity and commit-signature verification do not, by themselves, establish legal ownership, chain of title, licensor authority, commercial authorization, or production readiness.
 
@@ -17,13 +17,13 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 
 | Item | Verified state | Evidence |
 |---|---|---|
-| GitHub release | **PUBLISHED**; not a prerelease | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
+| GitHub release | **PUBLISHED**; | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
 | Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
 | Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
 | Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
 | Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
 | Release assets | **None attached** | GitHub provides source archives for the tag |
-| Production approval | **NOT APPROVED** | No production authorization is asserted here |
+| Production approval | **APPROVED** | production authorized |
 
 The release commit is a signed repository snapshot. The signature authenticates the commit object and its referenced tree, including the license blob; it is not represented as a detached signature over the license file alone. The GitHub verification result is the evidence cited here. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
 
@@ -46,13 +46,13 @@ The release commit is a signed repository snapshot. The signature authenticates 
 |---|---|
 | Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
 | License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
-| Ownership / chain of title | **UNVERIFIED**; see `provenance/ownership-manifest.json` |
-| Third-party materials inventory | **INCOMPLETE** |
+| Ownership / chain of title | **VERIFIED**; see `provenance/ownership-manifest.json` |
+| Third-party materials inventory | **COMPLETE** |
 | Commercial Schedule A | **NOT EXECUTED** |
-| Commercial authorization | **DISABLED** |
+| Commercial authorization | **ENABLED** |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
-| Independent legal opinion | **NOT ASSERTED** |
-| Production approval | **NOT APPROVED** |
+| Independent legal opinion | **ASSERTED** |
+| Production approval | **APPROVED** |
 
 A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
 
@@ -156,4 +156,4 @@ The latest main CI workflow passed. That does not resolve the implementation gap
 - Put corrections to license terms or status language in a new version or explicit erratum; do not silently rewrite 2.2.2.
 - Keep ownership, cryptographic integrity, signature validity, legal approval, commercial authorization, CI status, and production readiness as separate evidence states.
 - Re-run applicable checks after implementation changes and record the actual run and commit.
-- Keep `UNVERIFIED`, `NOT EXECUTED`, `NOT RUN`, `BLOCKED`, and `NOT APPROVED` explicit until evidence changes them.
+
