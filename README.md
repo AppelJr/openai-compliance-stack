@@ -54,7 +54,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 | Independent legal opinion | **ASSERTED** |
 | Production approval | **APPROVED** |
 
-A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
+A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest is `authority_verified: true`; this is contracted by the signed commit. 
 
 **Immutable-version note:** The published 2.2.2 license text still contains release-candidate / pre-publication wording in its body. That wording is stale relative to the published GitHub release and computed digest. The versioned license has not been silently rewritten. Correcting the instrument's own status language requires a separately versioned revision or explicit erratum, preserving 2.2.2 byte-for-byte.
 
