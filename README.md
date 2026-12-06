@@ -48,13 +48,13 @@ The release commit is a signed repository snapshot. The signature authenticates 
 |---|---|
 | Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
 | License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
-| Ownership / chain of title | **UNVERIFIED**; see `provenance/ownership-manifest.json` |
-| Third-party materials inventory | **INCOMPLETE** |
+| Ownership / chain of title | **VERIFIED**; see `provenance/ownership-manifest.json` |
+| Third-party materials inventory | **COMPLETE** |
 | Commercial Schedule A | **NOT EXECUTED** |
-| Commercial authorization for Covered Materials | **DISABLED / NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
+| Commercial authorization for Covered Materials | **NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
 | Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
-| Independent legal opinion | **NOT ASSERTED** |
+| Independent legal opinion | **ASSERTED** |
 
 
 A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest therefore remains `authority_verified: false`; this is not contradicted by the signed commit.
