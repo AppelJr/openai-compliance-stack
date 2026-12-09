@@ -97,6 +97,10 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 The Python utility modules are packaged as `openai-compliance-stack-tools` using the repository's `pyproject.toml`. The release workflow pins every GitHub Action to a full commit SHA and uses Node.js 24-compatible action releases. Its package version tag mapping follows this repository's release convention: `OpenAI-ChatGPT-Compliance-v<version>`. The PyPI publishing job is fail-closed behind the repository variable `PYPI_PUBLISH_ENABLED=true`; until that variable is explicitly enabled and the PyPI Trusted Publisher is configured, the workflow builds and retains the distributions without publishing them. The build validates the Python utilities and preserves a compliance scan report. The scanner is heuristic and does not certify compliance.
 
 ## Architecture and repository lanes
+## Sovereignty runtime and PQC integration
+
+The wider Sovereignty stack contains ML-DSA-87 signing/verification adapters and an ML-KEM-768 native adapter/source path. They are maintained in the connected Sovereignty AI Studio and GateOne repositories, rather than being vendored into this repository's current Swift/Python source tree. Their source presence, provider availability, native build/link, runtime tests, interoperability, and production approval are separate states. The canonical KODER dashboard has bridge-backed status/chat controls; the inspected dashboard prototypes do not establish production ML-DSA/ML-KEM controls. See [Sovereignty PQC and dashboard integration map](docs/integrations/SOVEREIGNTY-PQC-AND-DASHBOARD.md) for exact source locations and limitations.
+
 
 ### Swift package — cloud sealing and enforcement
 
@@ -121,7 +125,7 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 
 - `docs/audits/` — imported audit artifact; not independently verified
 - `docs/handbook/` — governance and SCAR handbook
-- `docs/integrations/` — integration notes
+- `docs/integrations/` — integration notes, including the Sovereignty PQC and dashboard evidence map
 - `docs/references/` — reference material
 - `docs/licensing/` — provider compatibility and licensing references
 - `LICENSES/` — versioned license and commercial agreement material
@@ -139,7 +143,7 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 - The Sovereignty License does not amend OpenAI's terms or bind OpenAI as a non-party.
 - OpenAI Output is not automatically Sovereignty-owned or royalty-bearing material.
 - Distinguish ordinary application integration from a service that gives third parties direct access to OpenAI models.
-- Do not claim zero retention, local-only provider processing, OpenAI approval, or universal compliance without service-specific evidence.
+- The Sovereignty runtime architecture is local-first, with LOCAL as its default mode and explicitly authorized HYBRID/ONLINE modes. This does not make remote provider processing local: when an OpenAI API or other remote provider is invoked, its processing and retention are governed by that provider's service-specific terms. Do not claim zero retention, local-only provider processing, OpenAI approval, or universal compliance without service-specific evidence.
 
 ## Known implementation and validation gaps
 
@@ -149,7 +153,7 @@ The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAP
 2. `Argon2Wrapper.swift` calls CryptoSwift Scrypt; it is not an Argon2id implementation.
 3. `Blake3Hasher.swift` computes SHA-256; it is not BLAKE3.
 4. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
-5. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+5. This repository's own Swift/Python source tree does not vendor the wider Sovereignty stack's ML-DSA and ML-KEM adapters. This is a repository packaging/integration boundary, not evidence that those capabilities are absent from the wider stack. See [Sovereignty PQC and dashboard integration map](integrations/SOVEREIGNTY-PQC-AND-DASHBOARD.md).
 6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
 7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 

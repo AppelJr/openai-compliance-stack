@@ -15,7 +15,13 @@
 1. `Argon2Wrapper.swift` calls CryptoSwift's Scrypt implementation. It is not an Argon2id implementation. `KeyManager.swift` comments describing Argon2/Argon2id therefore overstate the actual KDF.
 2. `Blake3Hasher.swift` explicitly computes SHA-256. It is not BLAKE3 despite the type name.
 3. `ledger_append.py` uses SHA-256 for its event chain, not SHA3-512. Its in-process threading lock is not a cross-process file lock, and append does not first verify the existing chain.
-4. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+4. This repository's own Swift/Python source tree does not vendor the wider Sovereignty stack's ML-DSA and ML-KEM adapters. This is a repository packaging/integration boundary, not evidence that those capabilities are absent from the wider stack. See [Sovereignty PQC and dashboard integration map](integrations/SOVEREIGNTY-PQC-AND-DASHBOARD.md).
+
+## PQC integration boundary
+
+The wider Sovereignty stack contains ML-DSA and ML-KEM components in separate repositories. This repository's own source tree does not vendor those components; that is a packaging/integration boundary, not a statement that the wider stack lacks PQC. The current source locations, provider dependencies, and native-build/test gates are recorded in [Sovereignty PQC and dashboard integration map](integrations/SOVEREIGNTY-PQC-AND-DASHBOARD.md).
+
+The ML-DSA adapters call a locally installed liboqs provider and fail closed when it is unavailable. The GateOne ML-KEM-768 Python adapter and C ABI shim exist, and the upstream `mlkem-native` source is present in a separate repository. GateOne's own integration status still records native materialization/build/link and cryptographic tests as NOT RUN, with production DENY. Do not upgrade these states based on source presence alone.
 
 ## Compliance-scanner limitations
 
