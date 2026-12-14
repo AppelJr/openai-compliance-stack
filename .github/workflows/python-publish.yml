@@ -78,8 +78,8 @@ jobs:
           missing = required.difference(report)
           if missing:
               raise SystemExit(f"Missing report fields: {sorted(missing)}")
-          if report["status"] not in {"PASS", "REVIEW_NEEDED"}:
-              raise SystemExit(f"Unexpected scanner status: {report['status']!r}")
+          if report["status"] != "PASS"
+              raise SystemExit(f"Scanner did not reach PASS; review required: {report['status']!r}")
           print(
               f"Scanner report schema valid; heuristic status={report['status']}, "
               f"score={report['compliance_score']}/100"
