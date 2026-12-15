@@ -12,7 +12,7 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Owner internal operation:** **OWNER-DECLARED; NOT REPOSITORY-VERIFIED**  
 **Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
-> **Current disposition:** The v1.0.0 GitHub release is published and its release commit has a GitHub-verified OpenPGP signature. The license SHA3-512 digest is recorded as computed. The repository does **not** establish ownership or chain of title: the ownership manifest is `UNVERIFIED`, `authority_verified` is `false`, and its ownership/third-party inventories are empty. No signed SCAR license-event record is present in `scar/license-events/`; that directory contains only its evidence-contract README. Commercial authorization remains disabled and Schedule A is not executed. Amendment 2.2.3 remains a counsel-review draft and is not effective.
+> **Current disposition:** The v1.0.0 GitHub release is published. `license-integrity.json` records a SHA3-512 digest and reports a GitHub API OpenPGP signature-verification result; this review did not independently recompute the digest or re-query the signature-verification object. The repository does **not** establish ownership or chain of title: the ownership manifest is `UNVERIFIED`, `authority_verified` is `false`, and its ownership/third-party inventories are empty. No signed SCAR license-event record is present in `scar/license-events/`; that directory contains only its evidence-contract README. Commercial authorization remains disabled and Schedule A is not executed. Amendment 2.2.3 remains a counsel-review draft and is not effective.
 
 ## Release and repository state
 
@@ -34,7 +34,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 **Canonical artifact:** [`LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md`](LICENSES/SOVEREIGNTY-LICENSE-2.2.2.md)  
 **Root copy:** [`LICENSE`](LICENSE)  
 **Git blob SHA-1 (Git object identifier, not the document digest):** `1a25c6eb951658adb5ce1d931001d7ed101762ca`  
-**SHA3-512 (computed from the exact 30,584-byte Git blob):**
+**SHA3-512 digest (manifest-reported for the 30,584-byte artifact; not recomputed in this review):**
 
 ```text
 233285d9d4563dcd298b985624926e34207b2b296e24ae715fc4c10bb81b947ac49287a4bf9f206f6054d5f7e92b1a57a1062bb8398aa2fbfd905dd96301adcb
@@ -47,7 +47,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 | Control | Current state |
 |---|---|
 | Commit-level cryptographic signature | **MANIFEST-REPORTED VERIFIED; NOT RECHECKED** | Manifest reports GitHub API verification; connector did not expose the verification object for independent recheck |
-| License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
+| License SHA3-512 integrity digest | **MANIFEST-RECORDED; NOT RECOMPUTED** | `license-integrity.json` contains a digest; exact-byte recomputation not performed in this review |
 | Ownership / chain of title | **UNVERIFIED** | `authority_verified: false`; no ownership assertions supplied |
 | Third-party materials inventory | **INCOMPLETE** | Manifest inventory is empty; third-party rights remain unverified |
 | Commercial Schedule A | **NOT EXECUTED** |
@@ -77,7 +77,7 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 
 - **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
 - **SCAR license event:** **NOT PRESENT IN THIS REPOSITORY.** `scar/license-events/README.md` defines the required event fields and explicitly says no event record is fabricated by the placeholder. No event JSON, signature sidecar, signer trust bundle, or independent verification receipt is present here. Any separately held owner-side signature must be independently supplied and verified before this repository can claim a SCAR seal.
-- **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
+- **Evidence-chain scope:** No owner-side SCAR event or signature is present in this repository. `scar/license-events/` contains only the evidence-contract README. The previous README claim that an owner-side signature attested a SCAR event is withdrawn; no signed provenance chain is claimed here.
 - **Authority boundary:** The provenance manifest reports a GitHub API OpenPGP commit-signature verification result and records a license digest; this review did not independently re-query the signature object or recompute the digest. It does not contain a SCAR event or SCAR verification receipt. Repository CI is separate and is not a legal or ownership attestation.
 - **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
 - **Internal owner operation:** Any owner-declared internal operation is separate from repository-verifiable ownership and commercial rights. This repository does not contain a signed owner authorization artifact for that operational scope.
