@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   swift-test:
-    name: Swift package build and tests
+    name: Swift package build and XCTest suite
     runs-on: macos-15
     timeout-minutes: 20
     steps:
@@ -26,5 +26,17 @@ jobs:
       - name: Record Swift toolchain
         run: swift --version
 
-      - name: Build and run all Swift tests
-        run: swift test --parallel
+      - name: Build and run all Swift tests; require observed XCTest execution
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          log_file="$(mktemp)"
+          trap 'rm -f "$log_file"' EXIT
+          swift test --parallel 2>&1 | tee "$log_file"
+          test_count="$(grep -cE 'Testing EveryCloudForEveryoneTests\.' "$log_file" || true)"
+          if [[ "$test_count" -lt 1 ]]; then
+            echo "::error::swift test exited without executing any XCTest cases"
+            exit 1
+          fi
+          echo "XCTEST_CASES_EXECUTED=$test_count"
+          echo "XCTest cases executed: $test_count" >> "$GITHUB_STEP_SUMMARY"
