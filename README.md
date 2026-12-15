@@ -8,11 +8,11 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Default branch:** `main`  
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
-**Latest main CI:** **PASS** — [run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023)  
+**Current main CI:** **NOT_VERIFIED** — cited run #9 is not evidence for the current main HEAD  
 **Owner internal operation:** **OWNER-AUTHORIZED** (owner-declared; limited to the owner's own operation)  
 **Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
-> **Current disposition:** The v1.0.0 GitHub release is published. Sovereignty License 2.2.2 is sealed and owner-side SCAR-attested within the evidence scope described below; the signed SCAR event authenticates the event and its package digest, not a standalone production grant. The owner declares internal operation on the owner's own systems authorized. That owner-side operational status is separate from commercial deployment or sublicensing of Covered Materials, which remains blocked pending the required counsel sign-off and a valid, fully executed Schedule A. Amendment 2.2.3 remains a counsel-review draft and is not effective.
+> **Current disposition:** The v1.0.0 GitHub release is published and its release commit has a GitHub-verified OpenPGP signature. The license SHA3-512 digest is recorded as computed. The repository does **not** establish ownership or chain of title: the ownership manifest is `UNVERIFIED`, `authority_verified` is `false`, and its ownership/third-party inventories are empty. No signed SCAR license-event record is present in `scar/license-events/`; that directory contains only its evidence-contract README. Commercial authorization remains disabled and Schedule A is not executed. Amendment 2.2.3 remains a counsel-review draft and is not effective.
 
 ## Release and repository state
 
@@ -21,10 +21,10 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 | GitHub release | **PUBLISHED**; | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
 | Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
 | Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
-| Main CI | **PASS** | [CI run #9](https://github.com/AppelJr/openai-compliance-stack/actions/runs/44176246023) |
+| Main CI | **NOT_VERIFIED for current main HEAD** | Cited run #9 is stale relative to current main; this PR adds an actual Swift test workflow |
 | Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
 | Release assets | **None attached** | GitHub provides source archives for the tag |
-| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Owner's operational authorization; not a commercial grant |
+| Owner internal operation | **OWNER-DECLARED; NOT REPOSITORY-VERIFIED** | No owner authorization artifact is present in the provenance manifest |
 | Commercial deployment of Covered Materials | **NOT AUTHORIZED** | Requires counsel sign-off and a valid, fully executed Schedule A |
 
 The release commit is a signed repository snapshot. The signature authenticates the commit object and its referenced tree, including the license blob; it is not represented as a detached signature over the license file alone. The GitHub verification result is the evidence cited here. Do not infer a public-key fingerprint or detached-signature artifact that is not published in this repository.
@@ -48,16 +48,16 @@ The release commit is a signed repository snapshot. The signature authenticates 
 |---|---|
 | Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
 | License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
-| Ownership / chain of title | **VERIFIED**; see `provenance/ownership-manifest.json` |
-| Third-party materials inventory | **COMPLETE** |
+| Ownership / chain of title | **UNVERIFIED** | `authority_verified: false`; no ownership assertions supplied |
+| Third-party materials inventory | **INCOMPLETE** | Manifest inventory is empty; third-party rights remain unverified |
 | Commercial Schedule A | **NOT EXECUTED** |
 | Commercial authorization for Covered Materials | **NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
 | Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
-| Independent legal opinion | **ASSERTED** |
+| Independent legal opinion | **NOT PROVIDED / UNVERIFIED** | No opinion artifact is present in this repository |
 
 
-A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest is `authority_verified: true`; this is contracted by the signed commit. 
+A valid commit signature and matching digest establish cryptographic provenance and byte integrity within their stated scope. They do not prove that the signer owns every repository component or has authority to license third-party materials. The ownership manifest records `status: UNVERIFIED` and `authority_verified: false`. A signed commit authenticates the manifest bytes; it does not prove the truth of ownership assertions or chain of title. 
 
 **Immutable-version note:** The published 2.2.2 license text still contains release-candidate / pre-publication wording in its body. That wording is stale relative to the published GitHub release and computed digest. The versioned license has not been silently rewritten. Correcting the instrument's own status language requires a separately versioned revision or explicit erratum, preserving 2.2.2 byte-for-byte.
 
@@ -76,11 +76,11 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 ## Verification
 
 - **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
-- **Owner-side license evidence:** On November 16, an Ed25519 key signed the exact `scar-event.json` event bytes using `ssh-keygen -Y sign`. The event payload contains a SHA3-512 digest for the 2.2.2 license package; the reported `Good signature for Derek` result verifies those event bytes. This records the package's owner-side SCAR seal and provenance attestation within that evidence scope.
+- **SCAR license event:** **NOT PRESENT IN THIS REPOSITORY.** `scar/license-events/README.md` defines the required event fields and explicitly says no event record is fabricated by the placeholder. No event JSON, signature sidecar, signer trust bundle, or independent verification receipt is present here. Any separately held owner-side signature must be independently supplied and verified before this repository can claim a SCAR seal.
 - **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
-- **Authority boundary:** Owner-side local SCAR is authoritative for license verification. Repository CI remains separate and is used for code and merge integrity.
+- **Authority boundary:** The repository contains a GitHub-verified OpenPGP commit signature and a computed license digest. It does not contain a SCAR event or SCAR verification receipt. Repository CI is separate and is not a legal or ownership attestation.
 - **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
-- **Internal owner operation:** The owner declares internal operation on the owner's own systems authorized. This is an owner operational authorization, not a conclusion derived from the SCAR signature and not a commercial license grant.
+- **Internal owner operation:** Any owner-declared internal operation is separate from repository-verifiable ownership and commercial rights. This repository does not contain a signed owner authorization artifact for that operational scope.
 - **Commercial rights:** Commercial use, distribution, sublicensing, or deployment of Covered Materials for third parties requires verified authority over the identified materials, counsel sign-off, and a completed, valid, executed Schedule A. Repository access, publication, passage of time, payment alone, or an incomplete Schedule A grants no such rights.
 
 ## Commercial licensing
@@ -98,7 +98,7 @@ The Python utility modules are packaged as `openai-compliance-stack-tools` using
 
 ## Architecture and repository lanes
 
-### Swift package — cloud sealing and enforcement
+### Swift package — local sealing and fail-closed cloud boundary
 
 - Sources: `Sources/EveryCloudForEveryone/`
 - Tests: `Tests/EveryCloudForEveryoneTests/`
@@ -106,7 +106,7 @@ The Python utility modules are packaged as `openai-compliance-stack-tools` using
 - Declared platform: macOS 13
 - Dependencies: swift-crypto and CryptoSwift
 
-The Swift package is not represented as a validated OpenAI provider adapter. Build and test results must be tied to an actual workflow run and target platform.
+The Swift package provides local AES-256-GCM sealing with Scrypt and a fail-closed cloud-provider boundary. No cloud provider adapter or OpenAI provider integration is implemented. The new macOS Swift CI workflow must pass on this repository's own PR before this Swift package is marked verified.
 
 ### Python utilities — compliance scan and evidence ledger
 
@@ -145,15 +145,17 @@ The compliance scanner is heuristic. Its score is not a compliance attestation, 
 
 The source-structure review is recorded in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md). Material gaps include:
 
-1. The Swift test tree references `QResist` and `UniversalCloudSealer`, but corresponding implementations were not present in the reviewed source tree.
-2. `Argon2Wrapper.swift` calls CryptoSwift Scrypt; it is not an Argon2id implementation.
-3. `Blake3Hasher.swift` computes SHA-256; it is not BLAKE3.
-4. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
-5. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
-6. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
-7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
+1. `QResist.swift` implements a local digest-mismatch circuit breaker; it does not calculate BLAKE3, attest a device, or authenticate a provider.
+2. `UniversalCloudSealer.swift` implements local AES-256-GCM sealing with Scrypt. Provider-specific operations fail closed because no cloud adapters are registered; no cloud upload is claimed.
+3. `ScryptWrapper.swift` is CryptoSwift Scrypt, not Argon2id.
+4. `SHA256Hasher.swift` computes SHA-256; BLAKE3 remains unimplemented. The deprecated `Blake3Hasher` alias computes SHA-256 only.
+5. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
+6. ML-DSA, ML-KEM, and other post-quantum signing/key exchange are not established by this repository's current implementation.
+7. `tools/compliance_scan.py` is a heuristic text scanner; its score does not prove cryptographic correctness, complete dependency provenance, policy compliance, or certification.
+8. The imported audit artifact is preserved as received and is not treated as a verified audit result.
+9. Ownership/chain of title remains UNVERIFIED, the third-party inventory is incomplete, and commercial authorization remains disabled.
 
-The latest main CI workflow passed. That does not resolve the implementation gaps above or establish a production security review. No production integration approval or legal certification is claimed.
+The cited main CI run #9 is stale relative to the current main HEAD. The new Swift CI workflow is included in this branch; this repository's own PR run must complete before Swift tests are marked PASS. No production integration approval or legal certification is claimed.
 
 ## Change and release discipline
 
