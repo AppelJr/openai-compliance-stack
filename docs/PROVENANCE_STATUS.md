@@ -4,8 +4,8 @@
 
 | Claim | Repository artifact | Status |
 |---|---|---|
-| License SHA3-512 digest | `provenance/license-integrity.json` | COMPUTED |
-| Release commit signature | GitHub verification of commit `07d79e151fede6760c9a87f7f6d1e671889dec96` | VERIFIED by GitHub as OpenPGP commit signature |
+| License SHA3-512 digest | `provenance/license-integrity.json` | MANIFEST-RECORDED; NOT RECOMPUTED |
+| Release commit signature | `provenance/license-integrity.json` for commit `07d79e151fede6760c9a87f7f6d1e671889dec96` | MANIFEST-REPORTED VERIFIED; NOT RECHECKED in this review |
 | Ownership / chain of title | `provenance/ownership-manifest.json` | UNVERIFIED; `authority_verified: false`; no ownership assertions |
 | Third-party materials inventory | `provenance/ownership-manifest.json` | INCOMPLETE; array empty |
 | SCAR license event | `scar/license-events/` | NOT PRESENT; directory contains only README |
@@ -14,9 +14,9 @@
 | Schedule A | `LICENSES/COMMERCIAL-ROYALTY-SCHEDULE.md` | NOT EXECUTED |
 | Independent legal opinion | Repository contents | NOT PROVIDED / UNVERIFIED |
 
-## What the verified signature proves
+## Signature and digest verification boundary
 
-The GitHub-verified OpenPGP signature authenticates the signed commit object and its referenced tree. The SHA3-512 digest identifies the exact license artifact bytes recorded in the manifest. Neither the signature nor the digest independently proves intellectual-property ownership, chain of title, licensor authority, legal effectiveness, or commercial authorization.
+The provenance manifest reports that GitHub's API verified an OpenPGP signature for the release commit and records a SHA3-512 digest for the license artifact. This review did not independently re-query the signature-verification object or recompute the digest from the exact artifact bytes. If independently verified, a commit signature authenticates the signed commit object and its referenced tree; a digest identifies bytes. Neither independently proves intellectual-property ownership, chain of title, licensor authority, legal effectiveness, or commercial authorization.
 
 ## SCAR evidence boundary
 
