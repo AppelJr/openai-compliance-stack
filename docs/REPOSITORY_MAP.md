@@ -12,13 +12,15 @@
 │   └── THIRD-PARTY-NOTICES.md
 ├── Sources/
 │   └── EveryCloudForEveryone/
-│       ├── Argon2Wrapper.swift
-│       ├── Blake3Hasher.swift
 │       ├── CloudProvider.swift
 │       ├── ContractEnforcer.swift
 │       ├── EncryptionMode.swift
 │       ├── KeyManager.swift
-│       └── LockdownMode.swift
+│       ├── LockdownMode.swift
+│       ├── QResist.swift
+│       ├── SHA256Hasher.swift
+│       ├── ScryptWrapper.swift
+│       └── UniversalCloudSealer.swift
 ├── Tests/
 │   └── EveryCloudForEveryoneTests/
 │       ├── ContractEnforcerTests.swift
@@ -30,18 +32,12 @@
 │   └── ledger_append.py
 ├── docs/
 │   ├── audits/
-│   │   └── Compliance_Audit.md
 │   ├── handbook/
-│   │   └── Compliance_Handbook.md
 │   ├── integrations/
-│   │   └── nids/
-│   │       └── compliance-readme.md
 │   ├── licensing/
-│   │   └── OPENAI-PROVIDER-COMPATIBILITY.md
 │   ├── references/
-│   │   ├── anssi-rec-secu-ssh.xlsx
-│   │   └── nist-ssdf-1.1.xlsx
-│   └── KNOWN_GAPS.md
+│   ├── KNOWN_GAPS.md
+│   └── REPOSITORY_MAP.md
 ├── provenance/
 │   ├── ownership-manifest.json
 │   └── license-integrity.json
@@ -49,15 +45,17 @@
 │   └── license-events/
 │       └── README.md
 ├── Package.swift
-└── .gitignore
+└── .github/
+    └── workflows/
+        └── swift.yml
 ```
 
-## Organization rules
+## Implementation and evidence rules
 
 - Swift source and test files are placed at the exact paths declared by `Package.swift`.
-- Python scripts remain separate under `tools/`; they are not represented as Swift package targets.
-- Imported audit, handbook, NIDS, and spreadsheet materials are preserved in documentation/reference lanes.
-- The original license text is moved byte-for-byte; the root `LICENSE` and versioned copy share the same Git blob.
-- Provenance records explicitly retain unverified/unfinished states rather than manufacturing ownership or cryptographic evidence.
-- Provider-specific compatibility analysis is kept separate from the immutable Sovereignty License.
-- Deal-specific commercial terms belong in a completed, signed agreement and Schedule A; repository templates do not create commercial rights.
+- The Swift package's provider boundary fails closed until real provider adapters exist.
+- The local sealer is AES-256-GCM with Scrypt; it is not Argon2id or a cloud upload.
+- SHA-256 is named SHA-256; no SHA-256 implementation is described as BLAKE3.
+- Python scripts remain separate under `tools/`.
+- Provenance records preserve UNVERIFIED states rather than manufacturing ownership, SCAR signatures, or commercial authorization.
+- The license commit signature, artifact digest, ownership authority, legal approval, commercial authorization, CI status, and production readiness remain separate evidence states.
