@@ -2,7 +2,7 @@ name: Swift Package CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "codex/swift-runtime-and-fail-closed-cloud-sealing"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
