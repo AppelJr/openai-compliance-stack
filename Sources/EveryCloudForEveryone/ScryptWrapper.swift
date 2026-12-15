@@ -1,7 +1,7 @@
 import Foundation
 import CryptoSwift
 
-/// Wraps Scrypt key derivation (memory-hard KDF similar in purpose to Argon2id).
+/// Wraps CryptoSwift Scrypt key derivation. This is not Argon2id.
 ///
 /// Uses CryptoSwift's native Scrypt implementation. Parameters map from an
 /// Argon2id-style API as follows:
@@ -14,9 +14,8 @@ import CryptoSwift
 /// - `iterations` is stored in the struct for API compatibility but has no
 ///   direct Scrypt equivalent; Scrypt's cost is controlled through N and r.
 ///
-/// A future build can swap in a native Argon2id binding without changing any
-/// call sites.
-public struct Argon2Wrapper: Sendable {
+/// This API intentionally names the actual algorithm; Argon2id requires a separate implementation.
+public struct ScryptWrapper: Sendable {
 
     // MARK: - Configuration
 
@@ -56,9 +55,9 @@ public struct Argon2Wrapper: Sendable {
         salt: Data,
         parameters: Parameters = .default
     ) -> Data {
-        precondition(!salt.isEmpty, "Argon2Wrapper: salt must not be empty.")
-        precondition(parameters.outputLength > 0, "Argon2Wrapper: outputLength must be > 0.")
-        precondition(parameters.parallelism > 0, "Argon2Wrapper: parallelism must be > 0.")
+        precondition(!salt.isEmpty, "ScryptWrapper: salt must not be empty.")
+        precondition(parameters.outputLength > 0, "ScryptWrapper: outputLength must be > 0.")
+        precondition(parameters.parallelism > 0, "ScryptWrapper: parallelism must be > 0.")
 
         // Scrypt N must be ≥ 2 and a power of two.
         // We derive it from memoryCostKiB so callers can reason in KiB terms.
@@ -78,13 +77,13 @@ public struct Argon2Wrapper: Sendable {
                 p: parameters.parallelism
             )
         } catch {
-            preconditionFailure("Argon2Wrapper: Scrypt initialisation failed – \(error).")
+            preconditionFailure("ScryptWrapper: Scrypt initialisation failed – \(error).")
         }
 
         do {
             return Data(try scrypt.calculate())
         } catch {
-            preconditionFailure("Argon2Wrapper: Scrypt calculation failed – \(error).")
+            preconditionFailure("ScryptWrapper: Scrypt calculation failed – \(error).")
         }
     }
 

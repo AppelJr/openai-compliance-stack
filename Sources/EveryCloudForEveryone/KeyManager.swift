@@ -3,8 +3,7 @@ import Crypto
 
 /// Generates, stores, and retrieves on-device encryption keys.
 ///
-/// Keys are derived from a user passphrase using Scrypt (via ``Argon2Wrapper``),
-/// a memory-hard KDF in the same security class as Argon2id.
+/// Keys are derived from a user passphrase using the Scrypt KDF.
 /// The derived key never leaves the process boundary; only the salt is
 /// persisted alongside sealed data.
 public final class KeyManager: Sendable {
@@ -58,14 +57,14 @@ public final class KeyManager: Sendable {
     // MARK: - Private helpers
 
     private static func derive(passphrase: String, salt: Data) -> SymmetricKey {
-        // 16 384 KiB → N = 16 384, r = 8 → ~16 MiB memory (OWASP Argon2id minimum).
-        let params = Argon2Wrapper.Parameters(
+        // Scrypt parameters: N = 16 384, r = 8, p = 1 (~16 MiB memory).
+        let params = ScryptWrapper.Parameters(
             memoryCostKiB: 16_384,
             iterations: 1,
             parallelism: 1,
             outputLength: keyByteLength
         )
-        let keyBytes = Argon2Wrapper.deriveKey(
+        let keyBytes = ScryptWrapper.deriveKey(
             passphrase: passphrase,
             salt: salt,
             parameters: params

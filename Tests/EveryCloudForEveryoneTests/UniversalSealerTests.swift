@@ -2,75 +2,68 @@ import XCTest
 @testable import EveryCloudForEveryone
 
 final class UniversalSealerTests: XCTestCase {
-
     override func setUp() {
         super.setUp()
         UniversalCloudSealer.shared.reset()
     }
 
-    // MARK: - Seal all providers
-
-    func testSealAllReturnsOneResultPerProvider() {
+    func testSealAllFailsClosedWithoutProviderAdapters() {
         let results = UniversalCloudSealer.shared.sealAll(passphrase: "test-passphrase")
         XCTAssertEqual(results.count, CloudProvider.allCases.count)
+        XCTAssertTrue(results.allSatisfy { !$0.isSuccess })
+        XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, 0)
     }
 
-    func testSealAllResultsAreAllSuccesses() {
-        let results = UniversalCloudSealer.shared.sealAll(passphrase: "test-passphrase")
-        for result in results {
-            XCTAssertTrue(result.isSuccess, "Expected .success but got \(result)")
-        }
-    }
-
-    func testSealAllCountMatchesAllProviders() {
-        UniversalCloudSealer.shared.sealAll(passphrase: "test-passphrase")
-        XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, CloudProvider.allCases.count)
-    }
-
-    // MARK: - Seal single provider
-
-    func testSealSingleProviderSucceeds() {
+    func testSingleProviderFailsClosedWithoutAdapter() {
         let result = UniversalCloudSealer.shared.seal(
             provider: .iCloud,
             mode: .signalFull,
             passphrase: "test-passphrase"
         )
-        XCTAssertEqual(result, .success(provider: CloudProvider.iCloud.rawValue))
-    }
-
-    func testSealedAccountHasCorrectProvider() {
-        UniversalCloudSealer.shared.seal(provider: .protonDrive, mode: .signalFull, passphrase: "pw")
-        let accounts = UniversalCloudSealer.shared.sealedAccounts
-        XCTAssertTrue(accounts.contains { $0.provider == .protonDrive })
-    }
-
-    func testSealedAccountHasNonEmptyIntegrityDigest() {
-        UniversalCloudSealer.shared.seal(provider: .dropbox, mode: .pgpSignalHybrid, passphrase: "pw")
-        let accounts = UniversalCloudSealer.shared.sealedAccounts
-        XCTAssertTrue(accounts.allSatisfy { !$0.integrityDigest.isEmpty })
-    }
-
-    func testSealedAccountRecordsEncryptionMode() {
-        UniversalCloudSealer.shared.seal(provider: .nextcloud, mode: .pgpWeb, passphrase: "pw")
-        let accounts = UniversalCloudSealer.shared.sealedAccounts
-        XCTAssertTrue(accounts.contains { $0.mode == .pgpWeb })
-    }
-
-    // MARK: - Reset
-
-    func testResetClearsSealedAccounts() {
-        UniversalCloudSealer.shared.sealAll(passphrase: "test-passphrase")
-        XCTAssertGreaterThan(UniversalCloudSealer.shared.sealedCount, 0)
-        UniversalCloudSealer.shared.reset()
+        XCTAssertFalse(result.isSuccess)
         XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, 0)
     }
 
-    // MARK: - Cloud provider coverage
+    func testLocalAESGCMSealRoundTrips() throws {
+        let plaintext = Data("private local payload".utf8)
+        let payload = try UniversalCloudSealer.shared.sealLocally(
+            plaintext: plaintext,
+            passphrase: "correct horse battery staple"
+        )
+        XCTAssertEqual(payload.encryption, "AES-256-GCM")
+        XCTAssertEqual(payload.keyDerivation, "Scrypt")
+        XCTAssertEqual(try UniversalCloudSealer.shared.openLocally(
+            payload: payload,
+            passphrase: "correct horse battery staple"
+        ), plaintext)
+        XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, 1)
+    }
 
-    func testAllCasesSealed() {
-        UniversalCloudSealer.shared.sealAll(passphrase: "test-passphrase")
-        let sealedProviders = Set(UniversalCloudSealer.shared.sealedAccounts.map { $0.provider })
-        let allProviders = Set(CloudProvider.allCases)
-        XCTAssertEqual(sealedProviders, allProviders)
+    func testLocalSealRejectsTamperedCiphertext() throws {
+        let payload = try UniversalCloudSealer.shared.sealLocally(
+            plaintext: Data("tamper detection".utf8),
+            passphrase: "test-passphrase"
+        )
+        var tampered = payload.sealedData
+        tampered[0] ^= 0x01
+        let modified = SealedPayload(
+            sealedData: tampered,
+            salt: payload.salt,
+            integritySHA256: payload.integritySHA256
+        )
+        XCTAssertThrowsError(try UniversalCloudSealer.shared.openLocally(
+            payload: modified,
+            passphrase: "test-passphrase"
+        ))
+    }
+
+    func testResetClearsLocalArtifacts() throws {
+        _ = try UniversalCloudSealer.shared.sealLocally(
+            plaintext: Data("payload".utf8),
+            passphrase: "test-passphrase"
+        )
+        XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, 1)
+        UniversalCloudSealer.shared.reset()
+        XCTAssertEqual(UniversalCloudSealer.shared.sealedCount, 0)
     }
 }

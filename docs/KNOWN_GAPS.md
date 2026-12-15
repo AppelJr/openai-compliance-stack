@@ -1,38 +1,34 @@
-# Known Gaps — Evidence-Based Intake Review
+# Known Gaps — Evidence-Based Status
 
-**Review scope:** files present on `main` at commit `cf7e29b8f54d7c01455b17b6a7f78d8d8c8d114f`, before this branch organization change.  
-**Execution status:** NOT RUN — this is a source-structure review, not a build or test report.
+**Source review base:** `main` at `39f9bbaae8a7db145096d9f81dd64d00d9452178`, before this remediation branch.
+**Execution status:** source review only; the new Swift workflow must run on this repository's PR before a PASS is recorded.
 
-## Blocking build/integration gaps
+## Implemented in this branch
 
-1. `Package.swift` declares source path `Sources/EveryCloudForEveryone` and test path `Tests/EveryCloudForEveryoneTests`. The imported Swift files were at repository root. This organization commit moves them to the declared paths.
-2. `QResistTests.swift` references `QResist`, but no corresponding implementation file exists in the imported main-branch tree.
-3. `UniversalSealerTests.swift` references `UniversalCloudSealer`, but no corresponding implementation file exists in the imported main-branch tree.
-4. The package manifest declares macOS 13 as its platform. iOS support is not declared in the imported manifest.
+1. `QResist.swift` is a thread-safe, latched digest-mismatch circuit breaker. It compares supplied digests; it does not calculate BLAKE3 or provide device/provider attestation.
+2. `UniversalCloudSealer.swift` provides local AES-256-GCM sealing/opening through the existing Scrypt KDF. Provider-specific operations fail closed because no cloud adapters are registered.
+3. `SHA256Hasher.swift` names the actual SHA-256 algorithm. A deprecated `Blake3Hasher` alias remains for source compatibility only and computes SHA-256.
+4. `ScryptWrapper.swift` names the actual CryptoSwift Scrypt KDF. It is not Argon2id.
+5. `.github/workflows/swift.yml` runs `swift test --parallel` on macOS 15 for pushes and pull requests to main.
 
-## Cryptographic naming/algorithm discrepancies
+## Remaining implementation gaps
 
-1. `Argon2Wrapper.swift` calls CryptoSwift's Scrypt implementation. It is not an Argon2id implementation. `KeyManager.swift` comments describing Argon2/Argon2id therefore overstate the actual KDF.
-2. `Blake3Hasher.swift` explicitly computes SHA-256. It is not BLAKE3 despite the type name.
-3. `ledger_append.py` uses SHA-256 for its event chain, not SHA3-512. Its in-process threading lock is not a cross-process file lock, and append does not first verify the existing chain.
-4. The imported material does not establish ML-DSA, ML-KEM, or another post-quantum cryptographic implementation.
+1. BLAKE3 is not implemented in this Swift package.
+2. Argon2id is not implemented; the current KDF is Scrypt.
+3. No cloud provider adapters, credential exchange, remote uploads, or remote sealing operations are implemented.
+4. ML-DSA, ML-KEM, SLH-DSA, and other post-quantum signing/key exchange are not established by this repository.
+5. `ledger_append.py` uses SHA-256 rather than SHA3-512, uses an in-process threading lock rather than a cross-process file lock, and does not verify the existing chain before append.
+6. `tools/compliance_scan.py` is a heuristic text scanner, not a compliance attestation or security certification.
+7. The imported audit artifact is preserved as received and is not treated as a verified audit result.
 
-## Compliance-scanner limitations
+## Provenance and legal authority gaps
 
-`tools/compliance_scan.py` is a heuristic text scanner. It detects selected strings and patterns; it does not establish cryptographic correctness, complete dependency provenance, policy compliance, or regulatory certification. Its numeric score must not be treated as a compliance attestation.
-
-## Imported audit artifact
-
-`docs/audits/Compliance_Audit.md` is preserved unchanged. Its content begins with Python source despite the Markdown extension and includes mixed code/document content. It is therefore retained as an imported audit artifact, not treated as an executable module or verified audit result.
-
-## License and provenance gates
-
-- The complete imported Sovereignty License 2.2.2 text is preserved without paraphrase.
-- The SHA3-512 document digest remains `NOT_COMPUTED`; the Git blob SHA is not substituted for it.
-- `authority_verified` remains `false`; no chain-of-title evidence was supplied by repository contents alone.
-- The third-party materials inventory remains incomplete.
-- Schedule A remains unexecuted; commercial authorization is disabled.
+- `provenance/ownership-manifest.json` records `status: UNVERIFIED`, `authority_verified: false`, and empty ownership/third-party inventories.
+- `provenance/license-integrity.json` records the license SHA3-512 digest as computed and a GitHub-verified OpenPGP commit signature. It explicitly leaves ownership authority UNVERIFIED and commercial authorization DISABLED.
+- `scar/license-events/` contains only an evidence-contract README. No signed SCAR event record or independent SCAR verification receipt is present in the repository.
+- Schedule A is not executed. Commercial authorization is not established.
+- No independent legal opinion is present in the repository.
 
 ## Validation
 
-No Swift build, XCTest run, Python test run, dependency audit, or production integration test is claimed by this organization change. These must be run independently after the missing implementation files and discrepancies are resolved.
+The historical main CI run cited by the README is not evidence for the current main HEAD. The new Swift workflow is configured in this branch; actual build/test status must be taken from this repository's own PR run and inspected logs.
