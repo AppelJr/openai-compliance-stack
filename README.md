@@ -20,7 +20,7 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 |---|---|---|
 | GitHub release | **PUBLISHED**; | [v1.0.0 release](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) |
 | Release tag | `OpenAI-ChatGPT-Compliance-v1.0.0` | Tag resolves to commit `07d79e1` |
-| Release commit signature | **VERIFIED** by GitHub; PGP signature; reason `valid` | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
+| Release commit signature | **MANIFEST-REPORTED VERIFIED; NOT RECHECKED** | `license-integrity.json` reports GitHub API OpenPGP verification; independent recheck not performed in this review | [Signed commit](https://github.com/AppelJr/openai-compliance-stack/commit/07d79e151fede6760c9a87f7f6d1e671889dec96) |
 | Main CI | **NOT_VERIFIED for current main HEAD** | Cited run #9 is stale relative to current main; this PR adds an actual Swift test workflow |
 | Pull requests #1–#4 | **MERGED** | [Pull requests](https://github.com/AppelJr/openai-compliance-stack/pulls?q=is%3Apr) |
 | Release assets | **None attached** | GitHub provides source archives for the tag |
@@ -46,7 +46,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 
 | Control | Current state |
 |---|---|
-| Commit-level cryptographic signature | **VERIFIED** by GitHub for the release commit |
+| Commit-level cryptographic signature | **MANIFEST-REPORTED VERIFIED; NOT RECHECKED** | Manifest reports GitHub API verification; connector did not expose the verification object for independent recheck |
 | License SHA3-512 integrity digest | **COMPUTED**; recorded in `provenance/license-integrity.json` |
 | Ownership / chain of title | **UNVERIFIED** | `authority_verified: false`; no ownership assertions supplied |
 | Third-party materials inventory | **INCOMPLETE** | Manifest inventory is empty; third-party rights remain unverified |
@@ -78,7 +78,7 @@ This is a provider-compatibility reference, not an OpenAI-issued approval, legal
 - **Release snapshot:** GitHub reports the PGP signature on the v1.0.0 release commit as valid. This is commit-level verification, not a detached signature over the license file.
 - **SCAR license event:** **NOT PRESENT IN THIS REPOSITORY.** `scar/license-events/README.md` defines the required event fields and explicitly says no event record is fabricated by the placeholder. No event JSON, signature sidecar, signer trust bundle, or independent verification receipt is present here. Any separately held owner-side signature must be independently supplied and verified before this repository can claim a SCAR seal.
 - **Evidence-chain scope:** The owner-side signature attests the event; the event carries the package digest; the digest identifies package bytes. This is an indirect signed provenance chain, not a direct signature over the license-file bytes. Do not conflate this package digest with the Git blob SHA-1 or the SHA3-512 digest computed from the 30,584-byte Git blob above.
-- **Authority boundary:** The repository contains a GitHub-verified OpenPGP commit signature and a computed license digest. It does not contain a SCAR event or SCAR verification receipt. Repository CI is separate and is not a legal or ownership attestation.
+- **Authority boundary:** The provenance manifest reports a GitHub API OpenPGP commit-signature verification result and records a license digest; this review did not independently re-query the signature object or recompute the digest. It does not contain a SCAR event or SCAR verification receipt. Repository CI is separate and is not a legal or ownership attestation.
 - **Amendment 2.2.3:** A separate counsel-review draft, **NOT EFFECTIVE**, pending counsel review and Key two execution.
 - **Internal owner operation:** Any owner-declared internal operation is separate from repository-verifiable ownership and commercial rights. This repository does not contain a signed owner authorization artifact for that operational scope.
 - **Commercial rights:** Commercial use, distribution, sublicensing, or deployment of Covered Materials for third parties requires verified authority over the identified materials, counsel sign-off, and a completed, valid, executed Schedule A. Repository access, publication, passage of time, payment alone, or an incomplete Schedule A grants no such rights.
