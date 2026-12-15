@@ -43,7 +43,7 @@ final class QResistTests: XCTestCase {
 
     func testMatchingDigestsReturnTrue() {
         QResist.shared.arm()
-        let digest = Blake3Hasher.hash("my-cloud-data")
+        let digest = SHA256Hasher.hash("my-cloud-data")
         let result = QResist.shared.validate(digest: digest, expectedDigest: digest, provider: "Dropbox")
         XCTAssertTrue(result)
         XCTAssertFalse(QResist.shared.isTriggered)
