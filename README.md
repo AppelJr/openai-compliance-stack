@@ -9,7 +9,7 @@ Sovereignty-compatible OpenAI integration, provider-compliance documentation, li
 **Release:** [OpenAI-ChatGPT-Compliance-v1.0.0](https://github.com/AppelJr/openai-compliance-stack/releases/tag/OpenAI-ChatGPT-Compliance-v1.0.0) — **PUBLISHED**  
 **Release tag target:** `07d79e151fede6760c9a87f7f6d1e671889dec96`  
 **Current main CI:** **NOT_VERIFIED** — cited run #9 is not evidence for the current main HEAD  
-**Owner internal operation:** **OWNER-AUTHORIZED** (owner-declared; limited to the owner's own operation)  
+**Owner internal operation:** **OWNER-DECLARED; NOT REPOSITORY-VERIFIED**  
 **Commercial deployment of Covered Materials:** **NOT AUTHORIZED** (executed Schedule A and required counsel approval pending)
 
 > **Current disposition:** The v1.0.0 GitHub release is published and its release commit has a GitHub-verified OpenPGP signature. The license SHA3-512 digest is recorded as computed. The repository does **not** establish ownership or chain of title: the ownership manifest is `UNVERIFIED`, `authority_verified` is `false`, and its ownership/third-party inventories are empty. No signed SCAR license-event record is present in `scar/license-events/`; that directory contains only its evidence-contract README. Commercial authorization remains disabled and Schedule A is not executed. Amendment 2.2.3 remains a counsel-review draft and is not effective.
@@ -52,7 +52,7 @@ The release commit is a signed repository snapshot. The signature authenticates 
 | Third-party materials inventory | **INCOMPLETE** | Manifest inventory is empty; third-party rights remain unverified |
 | Commercial Schedule A | **NOT EXECUTED** |
 | Commercial authorization for Covered Materials | **NOT AUTHORIZED** | Requires verified authority over the identified materials, counsel sign-off, and a valid, fully executed Schedule A |
-| Owner internal operation | **OWNER-AUTHORIZED** (owner-declared; own systems only) | Does not grant commercial rights or third-party access |
+| Owner internal operation | **OWNER-DECLARED; NOT REPOSITORY-VERIFIED** | No signed owner authorization artifact is present in this repository |
 | OpenAI endorsement, certification, or partnership | **NOT ASSERTED** |
 | Independent legal opinion | **NOT PROVIDED / UNVERIFIED** | No opinion artifact is present in this repository |
 
